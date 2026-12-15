@@ -295,7 +295,7 @@ class RestoranViewModel : ViewModel() {
                         )
                     }
                 } else {
-                    val err = ErrorMapper.fromResponse(response, "GET api/menu")
+                    val err = ErrorMapper.fromResponse(response, "GET menu.php")
                     _uiState.update { it.copy(isLoggingIn = false, loginError = err) }
                 }
             } catch (t: Throwable) {
@@ -334,7 +334,7 @@ class RestoranViewModel : ViewModel() {
                     val items = response.body()?.data.orEmpty()
                     _uiState.update { it.copy(menuItems = items, isMenuLoading = false, menuError = null) }
                 } else {
-                    val err = ErrorMapper.fromResponse(response, "GET api/menu")
+                    val err = ErrorMapper.fromResponse(response, "GET menu.php")
                     _uiState.update { it.copy(isMenuLoading = false, menuError = err) }
                 }
             } catch (t: Throwable) {
@@ -483,7 +483,7 @@ class RestoranViewModel : ViewModel() {
                         }
                     }
                 } else {
-                    val err = ErrorMapper.fromResponse(response, "POST api/pesanan")
+                    val err = ErrorMapper.fromResponse(response, "POST pesanan.php")
                     _uiState.update { it.copy(isSubmittingOrder = false, orderFormError = err) }
                 }
             } catch (t: Throwable) {
@@ -535,7 +535,7 @@ class RestoranViewModel : ViewModel() {
                         )
                     }
                 } else {
-                    val err = ErrorMapper.fromResponse(response, "GET api/pesanan")
+                    val err = ErrorMapper.fromResponse(response, "GET pesanan.php")
                     _uiState.update {
                         it.copy(isHistoryLoading = false, isHistoryLoadingMore = false, historyError = err)
                     }
@@ -566,7 +566,7 @@ class RestoranViewModel : ViewModel() {
                         )
                     }
                 } else {
-                    val err = ErrorMapper.fromResponse(response, "GET api/pesanan/$orderId")
+                    val err = ErrorMapper.fromResponse(response, "GET pesanan.php?id=$orderId")
                     _uiState.update { it.copy(isDetailLoading = false, detailError = err) }
                 }
             } catch (t: Throwable) {
@@ -606,7 +606,7 @@ class RestoranViewModel : ViewModel() {
                         )
                     }
                 } else {
-                    val err = ErrorMapper.fromResponse(response, "PATCH api/pesanan/$orderId")
+                    val err = ErrorMapper.fromResponse(response, "PATCH pesanan.php?id=$orderId")
                     _uiState.update { it.copy(isDetailUpdatingStatus = false, detailError = err) }
                 }
             } catch (t: Throwable) {
@@ -650,7 +650,7 @@ class RestoranViewModel : ViewModel() {
                         )
                     }
                 } else {
-                    val err = ErrorMapper.fromResponse(response, "GET api/pesanan/$trimmedId")
+                    val err = ErrorMapper.fromResponse(response, "GET pesanan.php?id=$trimmedId")
                     _uiState.update {
                         it.copy(isLookupLoading = false, lookupOrderDetail = null, lookupError = err)
                     }
@@ -689,7 +689,7 @@ class RestoranViewModel : ViewModel() {
                         )
                     }
                 } else {
-                    val err = ErrorMapper.fromResponse(response, "PATCH api/pesanan/${detail.id}")
+                    val err = ErrorMapper.fromResponse(response, "PATCH pesanan.php?id=${detail.id}")
                     _uiState.update { it.copy(isLookupUpdating = false, lookupError = err) }
                 }
             } catch (t: Throwable) {
@@ -721,7 +721,7 @@ class RestoranViewModel : ViewModel() {
                 while (true) {
                     val pageResp = currentApi.getOrders(sebelum = cursor)
                     if (!pageResp.isSuccessful) {
-                        val err = ErrorMapper.fromResponse(pageResp, "GET api/pesanan")
+                        val err = ErrorMapper.fromResponse(pageResp, "GET pesanan.php")
                         _uiState.update {
                             it.copy(isStatsLoading = false, statsError = err, statsResult = null)
                         }
@@ -748,7 +748,7 @@ class RestoranViewModel : ViewModel() {
                 for (id in uniqueMatchingCompletedIds) {
                     val detailResp = currentApi.getOrderDetail(id)
                     if (!detailResp.isSuccessful) {
-                        val err = ErrorMapper.fromResponse(detailResp, "GET api/pesanan/$id")
+                        val err = ErrorMapper.fromResponse(detailResp, "GET pesanan.php?id=$id")
                         _uiState.update {
                             it.copy(isStatsLoading = false, statsError = err, statsResult = null)
                         }

@@ -71,13 +71,13 @@ Seluruh endpoint `/api/**` wajib menyertakan header **HTTP Basic Auth** dan meng
 ### Cara Memasukkan Alamat API dan Akun Uji
 Sesuai panduan keamanan, **tidak ada kata sandi yang disimpan di dalam kode, APK, penyimpanan lokal, maupun log**:
 1. Saat aplikasi dibuka, layar **Login (`Restoran — Pelayan`)** akan tampil.
-2. Pada kolom **Alamat Dasar API**, masukkan URL HTTPS Tailscale Funnel server Anda, misalnya:
+2. Pada kolom **Alamat Dasar API**, nilai default sudah mengarah ke server praktikum dosen:
    ```text
-   https://restoran-api.<tailnet-anda>.ts.net/
+   http://203.194.114.244/api_restoran/
    ```
-   *(Catatan: Varian `debug` juga mengizinkan HTTP lokal seperti `http://10.0.2.2:8080/` untuk pengujian emulator lokal, sedangkan varian `release` mewajibkan HTTPS.)*
-3. Masukkan **Username Basic Auth** dan **Kata Sandi** sesuai nilai `APP_AUTH_USER` dan `APP_AUTH_PASSWORD` yang dikonfigurasi pada server.
-4. Tekan **Masuk**. Aplikasi akan memverifikasi kredensial melalui `GET api/menu` dan menyimpan sesi hanya di memori (RAM) selama aplikasi berjalan. Tekan **Keluar** di pojok kanan atas kapan saja untuk menghapus sesi dari memori.
+   *(Catatan: Varian `debug` mengizinkan HTTP cleartext khusus untuk `203.194.114.244` dan host lokal emulator sesuai Panduan Bagian 6, sedangkan varian `release` mewajibkan HTTPS.)*
+3. Masukkan **Username Basic Auth** dan **Kata Sandi** akun uji yang diberikan dosen.
+4. Tekan **Masuk**. Aplikasi akan memverifikasi kredensial melalui `GET menu.php` dan menyimpan sesi hanya di memori (RAM) selama aplikasi berjalan. Tekan **Keluar** di pojok kanan atas kapan saja untuk menghapus sesi dari memori.
 
 ---
 
@@ -85,11 +85,11 @@ Sesuai panduan keamanan, **tidak ada kata sandi yang disimpan di dalam kode, APK
 
 - Server menyimpan dan mengirimkan kolom `dibuat_pada` dalam standar **UTC ISO-8601** (contoh: `2026-12-15T06:00:00Z`).
 - Pada tab **Statistik**, aplikasi Android:
-  1. Memuat seluruh halaman `GET api/pesanan` mengikuti kursor `sebelum_berikutnya` hingga `null`.
+  1. Memuat seluruh halaman `GET pesanan.php` mengikuti kursor `sebelum_berikutnya` hingga `null`.
   2. Melakukan deduplikasi ID pesanan agar setiap ID hanya dihitung satu kali.
   3. Mengonversi setiap timestamp UTC ke zona waktu pelaporan **`Asia/Jakarta` (WIB, UTC+7)** dan mencocokkannya dengan tanggal yang dipilih pengguna.
   4. Menghitung total pesanan serta rincian per status (`baru`, `diproses`, `selesai`, `dibatalkan`).
-  5. Mengambil `GET api/pesanan/{id}` untuk setiap pesanan berstatus `selesai` pada tanggal tersebut guna menjumlahkan `total_rupiah`.
+  5. Mengambil `GET pesanan.php?id={id}` untuk setiap pesanan berstatus `selesai` pada tanggal tersebut guna menjumlahkan `total_rupiah`.
   6. Jika salah satu halaman atau detail gagal dimuat, perhitungan dibatalkan dan pesan kesalahan + tombol **Coba Lagi** ditampilkan agar data parsial tidak dianggap lengkap. Jika tidak ada pesanan pada tanggal terpilih, aplikasi menampilkan jumlah `0` dan `Rp0`.
 
 ---

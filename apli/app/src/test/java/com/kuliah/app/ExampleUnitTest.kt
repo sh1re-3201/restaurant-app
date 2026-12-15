@@ -18,8 +18,12 @@ class ExampleUnitTest {
     @Test
     fun normalizeBaseUrl_andSessionRedaction_workCorrectly() {
         assertEquals(
-            "https://restoran-api.tail.ts.net/",
-            ApiConfig.normalizeBaseUrl("  https://restoran-api.tail.ts.net ")
+            "http://203.194.114.244/api_restoran/",
+            ApiConfig.DEFAULT_BASE_URL
+        )
+        assertEquals(
+            "http://203.194.114.244/api_restoran/",
+            ApiConfig.normalizeBaseUrl("  http://203.194.114.244/api_restoran ")
         )
         assertEquals(
             "http://10.0.2.2:8080/",
@@ -34,11 +38,11 @@ class ExampleUnitTest {
 
     @Test
     fun errorMapper_mapsStatusCodesAndNetworkFailures() {
-        assertTrue(ErrorMapper.fromHttpError(401, null, "GET api/menu").contains("401"))
-        assertTrue(ErrorMapper.fromHttpError(404, null, "GET api/pesanan/99").contains("404"))
+        assertTrue(ErrorMapper.fromHttpError(401, null, "GET menu.php").contains("401"))
+        assertTrue(ErrorMapper.fromHttpError(404, null, "GET pesanan.php?id=99").contains("404"))
         assertEquals(
             "Menu tidak tersedia: M99",
-            ErrorMapper.fromHttpError(422, "{\"pesan\":\"Menu tidak tersedia: M99\"}", "POST api/pesanan")
+            ErrorMapper.fromHttpError(422, "{\"pesan\":\"Menu tidak tersedia: M99\"}", "POST pesanan.php")
         )
         assertTrue(ErrorMapper.fromThrowable(IOException("timeout")).contains("Koneksi"))
     }

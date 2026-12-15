@@ -12,33 +12,32 @@ import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.PATCH
 import retrofit2.http.POST
-import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface RestoranApi {
 
-    @GET("api/menu")
+    @GET("menu.php")
     suspend fun getMenu(): Response<DataResponse<List<MenuItemDto>>>
 
-    @GET("api/pesanan")
+    @GET("pesanan.php")
     suspend fun getOrders(
         @Query("sebelum") sebelum: String? = null
     ): Response<OrderListResponseDto>
 
-    @GET("api/pesanan/{id}")
+    @GET("pesanan.php")
     suspend fun getOrderDetail(
-        @Path("id") id: String
+        @Query("id") id: String
     ): Response<DataResponse<OrderDetailDto>>
 
-    @POST("api/pesanan")
+    @POST("pesanan.php")
     suspend fun createOrder(
         @Header("Idempotency-Key") idempotencyKey: String,
         @Body body: CreateOrderRequest
     ): Response<DataResponse<OrderDetailDto>>
 
-    @PATCH("api/pesanan/{id}")
+    @PATCH("pesanan.php")
     suspend fun updateOrderStatus(
-        @Path("id") id: String,
+        @Query("id") id: String,
         @Body body: UpdateStatusRequest
     ): Response<DataResponse<OrderDetailDto>>
 
