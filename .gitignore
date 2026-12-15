@@ -1,0 +1,6 @@
+docs/
+.env
+webserver/.env
+AGENTS.md
+PLANS.md
+DOCUMENTATION.md
