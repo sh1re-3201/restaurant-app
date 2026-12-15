@@ -4,10 +4,10 @@ import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 object ApiConfig {
     /**
-     * Alamat dasar API terpusat (ganti dengan domain HTTPS Tailscale Funnel Anda,
-     * atau ubah saat aplikasi berjalan melalui layar Login).
+     * Alamat dasar API restoran dosen sesuai Panduan Bagian 1
+     * (dapat diubah saat aplikasi berjalan melalui layar Login).
      */
-    const val DEFAULT_BASE_URL = "https://restoran-api.example.ts.net/"
+    const val DEFAULT_BASE_URL = "http://203.194.114.244/api_restoran/"
 
     fun normalizeBaseUrl(raw: String): String? {
         val trimmed = raw.trim()
